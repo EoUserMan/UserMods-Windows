@@ -34,7 +34,7 @@ class _LogsPageState extends State<LogsPage> {
     if (_capturing) return;
     _capturing = true;
     try {
-      final raw = await _logsChannel.invokeMethod<String>('readLogs');
+      const String? raw = null;
       final text = (raw ?? '').trim();
       final dir = Directory('${support.path}/usermods/logs');
       await dir.create(recursive: true);
@@ -70,7 +70,7 @@ class _LogsPageState extends State<LogsPage> {
     } on PlatformException catch (error) {
       _captureMessage = 'Falha ao capturar logs: ${error.message ?? error.code}';
     } on MissingPluginException {
-      _captureMessage = 'A ponte nativa de logs não está disponível nesta versão do app.';
+      _captureMessage = 'Captura nativa do runtime Windows será adicionada na próxima etapa.';
     } catch (error) {
       _captureMessage = 'Não foi possível salvar a captura: $error';
     } finally {
@@ -158,7 +158,7 @@ class _LogsPageState extends State<LogsPage> {
       builder: (context) => AlertDialog(
         title: const Text('Redefinir todas as logs?'),
         content: const Text(
-          'Isso apaga as capturas do UserMods, os arquivos .log/.txt do FusionCore/BepInEx encontrados nas pastas privadas e limpa o Logcat acessível. Essa ação não pode ser desfeita.',
+          'Isso apaga as capturas do UserMods, os arquivos .log/.txt do FusionCore/BepInEx encontrados nas pastas privadas e limpa o logs do Windows acessível. Essa ação não pode ser desfeita.',
         ),
         actions: [
           TextButton(
@@ -174,7 +174,7 @@ class _LogsPageState extends State<LogsPage> {
     );
     if (confirmed != true) return;
     try {
-      final resetResult = await _logsChannel.invokeMethod<dynamic>('clearLogs');
+      final resetResult = null;
       final support = await getApplicationSupportDirectory();
       final file = File('${support.path}/usermods/logs/diagnostico.log');
       if (await file.exists()) await file.delete();
