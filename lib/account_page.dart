@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Parses the Google credential returned by Innersloth's official account merge. Reading JWT claims gives
@@ -32,14 +33,9 @@ class _AccountPageState extends State<AccountPage> {
     super.initState();
     _restore();
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
-    _shareSubscription = _shareEvents.receiveBroadcastStream().listen((dynamic value) {
-      if (value is String && value.trim().isNotEmpty) _acceptSharedLink(value);
-    });
     final initial = widget.initialSharedText;
     if (initial != null && initial.trim().isNotEmpty) {
       _acceptSharedLink(initial);
-    } else {
-      _loadInitialSharedText();
     }
   }
 
@@ -128,7 +124,7 @@ class _AccountPageState extends State<AccountPage> {
 
   Future<void> _openAccountSite() async {
     try {
-      await _starlight.invokeMethod<bool>('openInnerslothLogin');
+      await launchUrl(Uri.parse('https://accounts.innersloth.com/'), mode: LaunchMode.externalApplication);
       if (mounted) {
         setState(() => _message =
             'Página oficial da Innersloth aberta. Faça o Merge Google Play e toque no ✓ no topo para concluir o login.');
