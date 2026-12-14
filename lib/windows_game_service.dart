@@ -9,15 +9,15 @@ class WindowsGameInstallation {
 class WindowsGameService {
   static Future<WindowsGameInstallation?> findAmongUs() async {
     final env = Platform.environment;
+    final programFilesX86 = env['ProgramFiles(x86)'];
+    final programFiles = env['ProgramFiles'];
+    final localAppData = env['LOCALAPPDATA'];
+    final userProfile = env['USERPROFILE'];
     final candidates = <String>[
-      if (env['ProgramFiles(x86)'] != null)
-        '${env['ProgramFiles(x86)']}\\Steam\\steamapps\\common\\Among Us',
-      if (env['ProgramFiles'] != null)
-        '${env['ProgramFiles']}\\Steam\\steamapps\\common\\Among Us',
-      if (env['LOCALAPPDATA'] != null)
-        '${env['LOCALAPPDATA']}\\Programs\\Among Us',
-      if (env['USERPROFILE'] != null)
-        '${env['USERPROFILE']}\\Games\\Among Us',
+      if (programFilesX86 != null) '$programFilesX86\\Steam\\steamapps\\common\\Among Us',
+      if (programFiles != null) '$programFiles\\Steam\\steamapps\\common\\Among Us',
+      if (localAppData != null) '$localAppData\\Programs\\Among Us',
+      if (userProfile != null) '$userProfile\\Games\\Among Us',
       '${Directory.current.path}\\Among Us',
       Directory.current.path,
     ];
