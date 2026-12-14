@@ -6,6 +6,7 @@ on:
     paths:
       - 'lib/**'
       - 'pubspec.yaml'
+      - 'test/**'
       - '.github/workflows/windows.yml'
 jobs:
   build:
