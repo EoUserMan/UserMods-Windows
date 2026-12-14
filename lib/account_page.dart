@@ -198,7 +198,7 @@ class _AccountPageState extends State<AccountPage> {
       if (mounted) setState(() => _message = 'Não foi possível proteger o login neste aparelho: ${error.message ?? error.code}');
       return;
     } on MissingPluginException {
-      if (mounted) setState(() => _message = 'O componente Android de segurança não está instalado nesta versão. Atualize o UserMods.');
+      if (mounted) setState(() => _message = 'A integração segura da conta Innersloth para Windows ainda está em desenvolvimento.');
       return;
     }
     final prefs = await SharedPreferences.getInstance();
@@ -321,7 +321,7 @@ class _AccountPageState extends State<AccountPage> {
             child: const Text('Limpar prazo salvo')),
           const SizedBox(height: 8),
           const Text(
-            'A credencial principal fica criptografada no Android Keystore. O UserMods prepara uma cópia no armazenamento privado do app, e o plugin EoUserAccount a entrega ao fluxo de autenticação do Among Us.',
+            'A credencial principal fica criptografada no armazenamento seguro do Windows. O UserMods prepara uma cópia no armazenamento privado do app, e o runtime EoUserAccount a entrega ao fluxo de autenticação do Among Us.',
             style: TextStyle(fontSize: 12, color: Colors.grey)),
         ],
       ),
