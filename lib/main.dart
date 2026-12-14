@@ -125,7 +125,7 @@ class _UserModsShellState extends State<UserModsShell> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await _ensureBirthDate();
+      // Windows desktop does not require the Android-only onboarding prompt.
     });
   }
 
