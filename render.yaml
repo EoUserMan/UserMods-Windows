@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: usermods-ilspy-worker
+    runtime: docker
+    plan: free
+    dockerContext: ./worker/Decompiler
+    dockerfilePath: ./worker/Decompiler/Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DECOMPILER_WORKER_TOKEN
+        generateValue: true
+      - key: ASPNETCORE_URLS
+        value: http://0.0.0.0:8080
