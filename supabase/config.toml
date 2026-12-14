@@ -1,0 +1,16 @@
+project_id = "hgfegckrukgzrlluoqnp"
+
+[functions.ai-mod-decompile]
+verify_jwt = true
+
+[functions.ai-mod-analyze]
+verify_jwt = true
+
+[functions.ai-mod-compile]
+verify_jwt = true
+
+[functions.claim-owner]
+verify_jwt = true
+
+[functions.review-cc-request]
+verify_jwt = true
